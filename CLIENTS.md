@@ -17,6 +17,12 @@ Proven local Python/FastAPI release inspection and before/after handoffs. Repeat
 
 Follow the existing runtime setup in the README. Use a dedicated Python 3.12+ environment. Set `CONTENTSWEEP_INSPECTOR_MCP_COMMAND` to the absolute path of its installed `prodcheck-mcp` executable. Launch from a trusted workspace; the working directory is not a filesystem sandbox. Do not install or execute dependencies from the project being assessed. Set `CONTENTSWEEP_INSPECTOR_ROOT` to the explicitly authorized inspection root. The server requires this root and accepts only contained relative inspection paths.
 
+## Install the local MCP bundle
+
+The [official MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/ai.contentsweep%2Fproduction-readiness-inspector/versions/1.0.0) points to the local stdio server. In an MCPB-compatible client, [download the 1.0.0 MCP bundle](https://github.com/founder-sweep/production-readiness-inspector/releases/download/mcpb-v1.0.0/contentsweep-production-readiness-inspector-1.0.0.mcpb) and open it using the client’s bundle installer. Install Python 3.12 and make `python3.12` available on PATH. The supported platforms are Apple Silicon macOS and x86-64 Linux. Select the local repository root you authorize Inspector to read when the client asks for it.
+
+Bundle SHA256: `4b476f669afa03b62b48d64ff1e46e338de7765d0246bcac1e0bb6cc3f31629b`. The bundle includes runtime 0.3.0.
+
 ## Gemini CLI
 
 Install the extension from this repository:

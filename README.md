@@ -12,9 +12,9 @@ The owned FastAPI fixtures go from ten findings to zero, with all ten resolved i
 
 
 <!-- agent-current-status:start -->
-## Current status — November 1, 2026
+## Current status — November 20, 2026
 
-Current immutable download: Inspector 0.3.0, with current_artifacts in the public manifest. Local CLI/stdio MCP are free; optional hosted metadata reports have three trials then $19/100 reports. Local MCP needs no hosted key; hosted history uses a separate private workspace key. Existing wheel qualification is Linux; the reviewed Mac source adds a sampled memory guard. No PyPI or Registry listing is claimed.
+Current immutable download: Inspector 0.3.0, with current_artifacts in the public manifest. Local CLI/stdio MCP are free; optional hosted metadata reports have three trials then $19/100 reports. Local MCP needs no hosted key; hosted history uses a separate private workspace key. Existing wheel qualification is Linux; the reviewed Mac source adds a sampled memory guard. The local stdio server is available in the [official MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/ai.contentsweep%2Fproduction-readiness-inspector/versions/1.0.0). For an MCPB-compatible client, [download the 1.0.0 MCP bundle](https://github.com/founder-sweep/production-readiness-inspector/releases/download/mcpb-v1.0.0/contentsweep-production-readiness-inspector-1.0.0.mcpb). The bundle contains Inspector 0.3.0 and requires Python 3.12 on Apple Silicon macOS or x86-64 Linux.
 
 [Agent setup](https://inspector.contentsweep.ai/inspector/integrate) · [Product skill](https://inspector.contentsweep.ai/inspector/SKILL.md) · [Task-to-tool reference](https://inspector.contentsweep.ai/inspector/agent-assets/TOOL_REFERENCE.md). Skills support Codex and Claude Code and grant no upload, business-meaning approval, spending or destination-write permission. Historical test notes below retain their original scope; synthetic/internal qualification is not paid adoption.
 <!-- agent-current-status:end -->
