@@ -1,6 +1,6 @@
 ---
 name: inspect-release
-description: "Compare two local Python/FastAPI release scans. Return current and resolved static findings with file evidence for the release handoff."
+description: "Attach a before-and-after FastAPI report to a release review. Compare two local Python/FastAPI release scans. Return current and resolved static findings with file evidence for the release handoff."
 ---
 
 # Inspector
@@ -47,3 +47,13 @@ The workspace API key is the only credential; save it privately. There is no pas
 Read GET https://inspector.contentsweep.ai/inspector/api/balance with Authorization: Bearer WORKSPACE_KEY. If funding is needed, open https://inspector.contentsweep.ai/inspector?campaign=agent-skill#workspace, restore the same key, and let the operator approve the $19 Checkout. No automatic purchases. Subsequent authorized submissions use its balance. Do not upload source repositories.
 
 GET /inspector/api/reports/{id}/html with that same Bearer key exports the handoff. Hosted summaries expire after 30 days; financial and retry identities remain. An export reports caller-submitted evidence; the service does not independently rescan source. On 401 recover the saved credential; on 402 request funding; on failed/incomplete scans fix the input before submitting. Retrying an unchanged report must not create a second debit.
+
+<!-- contentsweep-workflow-handoff:begin -->
+
+## Workflow handoff
+
+Two comparable local reports and an HTML review handoff with resolved and current findings, coverage and file evidence.
+
+[Example inputs, setup and recorded output](https://inspector.contentsweep.ai/inspector/integrate#workflow-handoff).
+
+<!-- contentsweep-workflow-handoff:end -->

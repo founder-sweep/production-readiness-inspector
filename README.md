@@ -1,15 +1,15 @@
 # Production Readiness Inspector
 
 <!-- contentsweep-proven-capability:begin -->
-> Show me which findings this FastAPI release resolved and which are still open.
+> Attach a before-and-after FastAPI report to a release review.
 
-Compare two local Python/FastAPI release scans. Return current and resolved static findings with file evidence for the release handoff.
+Two comparable local reports and an HTML review handoff with resolved and current findings, coverage and file evidence.
 
 Static local Python/FastAPI, Docker and GitHub Actions inspection. No target-code execution or source upload. Python 3.12+; reviewed source installation on macOS, qualified 0.3.0 wheel on Linux. Local CLI and MCP are free. Optional hosted metadata reports have three trials, then $19/100 reports.
 
 The owned FastAPI fixtures resolve ten findings in the baseline comparison. Source stays local and target code is never executed.
 
-[Agent setup](https://inspector.contentsweep.ai/inspector/integrate) · [Runnable workflow](https://inspector.contentsweep.ai/inspector/demos/release-handoff) · [Recorded output](https://inspector.contentsweep.ai/inspector/demos/release-handoff/expected.json)
+[Set up the handoff](https://inspector.contentsweep.ai/inspector/integrate#workflow-handoff) · [Runnable workflow](https://inspector.contentsweep.ai/inspector/demos/release-handoff) · [Recorded output](https://inspector.contentsweep.ai/inspector/demos/release-handoff/expected.json)
 <!-- contentsweep-proven-capability:end -->
 
 
