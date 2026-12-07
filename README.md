@@ -1,13 +1,15 @@
 # Production Readiness Inspector
 
 <!-- contentsweep-proven-capability:begin -->
-**Fully capable of supported static Python/FastAPI, Docker and GitHub Actions release checks with a local before/after handoff.**
+> Show me which findings this FastAPI release resolved and which are still open.
 
-Proven local Python/FastAPI release inspection and before/after handoffs. Repeatable demo resolves ten findings without source upload or execution.
+Compare two local Python/FastAPI release scans. Return current and resolved static findings with file evidence for the release handoff.
 
-The owned FastAPI fixtures go from ten findings to zero, with all ten resolved in the baseline comparison. Source stays local, target code is never executed, and paths outside the authorized root are refused.
+Static local Python/FastAPI, Docker and GitHub Actions inspection. No target-code execution or source upload. Python 3.12+; reviewed source installation on macOS, qualified 0.3.0 wheel on Linux. Local CLI and MCP are free. Optional hosted metadata reports have three trials, then $19/100 reports.
 
-[Inspect the result and repeat the demo](https://inspector.contentsweep.ai/inspector/demos/release-handoff) · [Runnable package](demo/README.md) · [Capability and verification details](CAPABILITIES.md)
+The owned FastAPI fixtures resolve ten findings in the baseline comparison. Source stays local and target code is never executed.
+
+[Agent setup](https://inspector.contentsweep.ai/inspector/integrate) · [Runnable workflow](https://inspector.contentsweep.ai/inspector/demos/release-handoff) · [Recorded output](https://inspector.contentsweep.ai/inspector/demos/release-handoff/expected.json)
 <!-- contentsweep-proven-capability:end -->
 
 

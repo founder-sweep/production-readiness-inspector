@@ -1,6 +1,6 @@
 ---
 name: inspect-release
-description: "Inspect local Python/FastAPI, Docker and Actions evidence before a release handoff. Use only when this workflow fits the user's request; review unsupported inputs before proceeding."
+description: "Compare two local Python/FastAPI release scans. Return current and resolved static findings with file evidence for the release handoff."
 ---
 
 # Inspector
