@@ -56,4 +56,6 @@ Two comparable local reports and an HTML review handoff with resolved and curren
 
 [Example inputs, setup and recorded output](https://inspector.contentsweep.ai/inspector/integrate#workflow-handoff).
 
+[Add the GitHub pull request example](https://github.com/founder-sweep/production-readiness-inspector/blob/main/examples/fastapi-release-review/README.md)
+
 <!-- contentsweep-workflow-handoff:end -->

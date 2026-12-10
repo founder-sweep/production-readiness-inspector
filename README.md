@@ -53,6 +53,10 @@ findings, 5 for failed/incomplete evaluation. `--fail-on medium|high|critical|no
 sets finding policy; evaluation errors always fail. `--baseline reviewed.json
 --new-only` compares finding instances instead of collapsing rule IDs.
 
+## Add the comparison to a pull request
+
+Use the [FastAPI release review workflow](https://github.com/founder-sweep/production-readiness-inspector/tree/main/examples/fastapi-release-review) to compare base and head with the same Inspector revision. It attaches the two JSON reports and lists resolved and current findings in the GitHub Actions summary. Run the included synthetic case first.
+
 ## Hosted release history
 
 Save the workspace key privately before purchasing. It is the only workspace

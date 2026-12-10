@@ -1,0 +1,66 @@
+name: FastAPI release review
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          path: project
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: founder-sweep/production-readiness-inspector
+          ref: 399cc6858655ee14989a8ab2bd7a066e9a3ac2ad
+          persist-credentials: false
+          path: inspector-runtime
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Compare static findings
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PYTHONPATH: ${{ github.workspace }}/inspector-runtime/src
+        run: |
+          mkdir -p reports
+          if [[ -n "$BASE_SHA" && -n "$HEAD_SHA" ]]; then
+            snapshots="$(mktemp -d "$PWD/inspector-snapshots.XXXXXX")"
+            mkdir "$snapshots/before" "$snapshots/after"
+            git -C project archive "$BASE_SHA" | tar -x -C "$snapshots/before"
+            git -C project archive "$HEAD_SHA" | tar -x -C "$snapshots/after"
+            before="$snapshots/before"
+            after="$snapshots/after"
+          else
+            before="inspector-runtime/demo/fixtures/defective"
+            after="inspector-runtime/demo/fixtures/corrected"
+          fi
+          python -m mcp_products.inspector "$before" --format json --fail-on none > reports/baseline.json
+          python -m mcp_products.inspector "$after" --baseline reports/baseline.json --format json --fail-on none > reports/release-review.json
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("reports/release-review.json").read_text())
+          comparison = report["metadata"]["baseline"]
+          print("### FastAPI static release review")
+          print(f"- Current findings: {len(report['findings'])}")
+          print(f"- Resolved instances: {len(comparison['resolved_instances'])}")
+          print("- Open the FastAPI release review artifact for file evidence and coverage.")
+          PY
+      - name: Attach review reports
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fastapi-release-review
+          path: reports/
+          if-no-files-found: error
